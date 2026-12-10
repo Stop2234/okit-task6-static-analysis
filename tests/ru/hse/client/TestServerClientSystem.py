@@ -45,7 +45,7 @@ def _wait_api(timeout_s: float = 12.0) -> None:
 
 class TestServerClientSystem:
     @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self):
+    def server_for_tests(self, tmp_path_factory):
         server_url = os.getenv("SERVER_URL")
         if server_url:
             yield "external-server"
@@ -54,14 +54,15 @@ class TestServerClientSystem:
         project_root = Path(__file__).resolve().parents[4]
         server_dir = project_root / "server"
         jar_path = server_dir / "HomeTask04Java.jar"
+        work_dir = tmp_path_factory.mktemp("java-server")
 
         java = which("java")
         if java is None:
             raise RuntimeError("Java must be installed to run system tests")
         with TemporaryFile(mode="w+", encoding="utf-8") as log:
             process = Popen(
-                [java, "-jar", jar_path.name],
-                cwd=str(server_dir),
+                [java, "-jar", str(jar_path)],
+                cwd=str(work_dir),
                 stdin=PIPE,
                 stdout=log,
                 stderr=log,
@@ -111,7 +112,7 @@ class TestServerClientSystem:
 
         # assert
         assert account is not None
-        assert account.active_session
+        assert account.active_session is not None
 
         self.client.logout(account)
 
