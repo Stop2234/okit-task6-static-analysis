@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-10T15:26:59.028005+00:00",
+    "python": "3.12.16",
+    "commit": "local working tree",
+    "run_url": "local"
+  },
+  "checks": [
+    {
+      "name": "black",
+      "command": "python -m black --check --diff --workers 1 .",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "flake8",
+      "command": "python -m flake8 src --extend-ignore=CCR001",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "complexity",
+      "command": "python -m flake8 src --select=CCR001 --max-cognitive-complexity=7",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "pyrefly",
+      "command": "python -m pyrefly check --python-interpreter-path 'C:\\Users\\egori\\Documents\\Codex\\2026-12-10\\new-chat\\work\\venv\\Scripts\\python.exe'",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "vulture",
+      "command": "python -m vulture src vulture_whitelist.py",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "bandit",
+      "command": "python -m bandit -r src",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "pytest",
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "diagnostic": false
+    },
+    {
+      "name": "vulture-tests",
+      "command": "python -m vulture tests",
+      "exit_code": 3,
+      "diagnostic": true
+    },
+    {
+      "name": "bandit-tests",
+      "command": "python -m bandit -r tests",
+      "exit_code": 1,
+      "diagnostic": true
+    }
+  ]
+}

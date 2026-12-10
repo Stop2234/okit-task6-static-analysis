@@ -1,0 +1,15 @@
+{
+  "black": 123,
+  "flake8": 1,
+  "complexity": 1,
+  "pyrefly": 1,
+  "vulture": 3,
+  "bandit": 1,
+  "vulture-tests": 3,
+  "bandit-tests": 1,
+  "pytest": 2,
+  "syntax-only-complexity": 1,
+  "syntax-only-pyrefly": 1,
+  "syntax-only-vulture": 3,
+  "syntax-only-bandit": 1
+}

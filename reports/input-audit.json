@@ -1,0 +1,73 @@
+{
+  "scope": "Static PDF/text/archive review; visual review of all three rendered pages. Not an antivirus or exhaustive binary-code audit.",
+  "sha256": {
+    "Task 6.pdf": "3a283bf3076a8a3486cb73700f08e9be6f425ffc07bd44bfac9c965e48ce8f2d",
+    "Task 6.zip": "84a7a2aa5be8a093801d93ea0c3b35072cbbac4478111eeedfc7cd2ebb4aab45"
+  },
+  "pdf_pages": [
+    {
+      "page": 1,
+      "characters": 1160,
+      "colors": [
+        "(0.0,)",
+        "(1.0, 0.8, 0.0, 0.4)"
+      ],
+      "font_sizes": [
+        12.8,
+        16.0,
+        22.4,
+        27.2
+      ],
+      "text_render_modes": [
+        0
+      ],
+      "off_page_characters": [],
+      "annotations": 0,
+      "external_graphics_states": []
+    },
+    {
+      "page": 2,
+      "characters": 1282,
+      "colors": [
+        "(0.0,)",
+        "(1.0, 0.8, 0.0, 0.4)"
+      ],
+      "font_sizes": [
+        12.8,
+        16.0,
+        19.2,
+        22.4
+      ],
+      "text_render_modes": [
+        0
+      ],
+      "off_page_characters": [],
+      "annotations": 0,
+      "external_graphics_states": []
+    },
+    {
+      "page": 3,
+      "characters": 993,
+      "colors": [
+        "(0.0,)",
+        "(1.0, 0.8, 0.0, 0.4)"
+      ],
+      "font_sizes": [
+        12.8,
+        16.0
+      ],
+      "text_render_modes": [
+        0
+      ],
+      "off_page_characters": [],
+      "annotations": 0,
+      "external_graphics_states": []
+    }
+  ],
+  "catalog_active_keys": [],
+  "archive_entries": 110,
+  "archive_unsafe_paths": [],
+  "text_prompt_hits": [],
+  "project_jar_prompt_hits": [],
+  "conclusion": "No white/invisible/off-page text or prompt injections found in inspected content. Legitimate task instructions retained."
+}

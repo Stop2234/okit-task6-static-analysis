@@ -1,0 +1,35 @@
+name: Static analysis and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install project and analysis dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Run six checks in order, then pytest and tests diagnostics
+        run: python scripts/check.py
+      - name: Upload factual report and raw logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-report
+          path: reports/latest/
+          if-no-files-found: error

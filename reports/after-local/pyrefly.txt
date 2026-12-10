@@ -1,0 +1,2 @@
+ INFO Checking project configured at `C:\Users\egori\Documents\Codex\2026-12-10\new-chat\outputs\task6\pyrefly.toml`
+ INFO 0 errors

@@ -1,0 +1,4 @@
+pyrefly.toml -text
+pytest.ini -text
+requirements.txt -text
+*.jar binary
