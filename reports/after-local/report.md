@@ -1,6 +1,6 @@
 # Фактический отчёт
 
-- timestamp_utc: 2026-12-10T15:32:21.586421+00:00
+- timestamp_utc: 2026-12-10T15:36:27.788771+00:00
 - python: 3.12.16
 - commit: local working tree
 - run_url: local
@@ -83,7 +83,7 @@ All done! ✨ 🍰 ✨
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.16
-Run started:2026-12-10 15:32:10.299253+00:00
+Run started:2026-12-10 15:36:17.003816+00:00
 
 Test results:
 	No issues identified.
@@ -117,7 +117,7 @@ Files skipped (0):
 ````text
 ........................................................................ [ 77%]
 .....................                                                    [100%]
-93 passed in 8.51s
+93 passed in 8.20s
 
 ````
 
@@ -229,7 +229,7 @@ tests\test_regressions.py:79: unused attribute 'return_value' (60% confidence)
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.16
-Run started:2026-12-10 15:32:21.494752+00:00
+Run started:2026-12-10 15:36:27.701659+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -246,27 +246,17 @@ Test results:
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:62:22
-61	        with TemporaryFile(mode="w+", encoding="utf-8") as log:
-62	            process = Popen(
-63	                [java, "-jar", jar_path.name],
-64	                cwd=str(server_dir),
-65	                stdin=PIPE,
-66	                stdout=log,
-67	                stderr=log,
-68	                text=True,
-69	            )
-70	            try:
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:113:8
-112	        # assert
-113	        assert account is not None
-114	        assert account.active_session
+   Location: tests\ru\hse\client\TestServerClientSystem.py:63:22
+62	        with TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as log:
+63	            process = Popen(
+64	                [java, "-jar", str(jar_path)],
+65	                cwd=str(work_dir),
+66	                stdin=PIPE,
+67	                stdout=log,
+68	                stderr=log,
+69	                text=True,
+70	            )
+71	            try:
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -274,19 +264,19 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:114:8
-113	        assert account is not None
-114	        assert account.active_session
-115	
+113	        # assert
+114	        assert account is not None
+115	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
-   Location: tests\ru\hse\client\TestServerClientSystem.py:129:8
-128	        # assert
-129	        assert account is not None
-130	        assert account.active_session
+   Location: tests\ru\hse\client\TestServerClientSystem.py:115:8
+114	        assert account is not None
+115	        assert account.active_session is not None
+116	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -294,9 +284,19 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
    Location: tests\ru\hse\client\TestServerClientSystem.py:130:8
-129	        assert account is not None
-130	        assert account.active_session
-131	
+129	        # assert
+130	        assert account is not None
+131	        assert account.active_session
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests\ru\hse\client\TestServerClientSystem.py:131:8
+130	        assert account is not None
+131	        assert account.active_session
+132	
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2427,7 +2427,7 @@ Test results:
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 1400
+	Total lines of code: 1401
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 

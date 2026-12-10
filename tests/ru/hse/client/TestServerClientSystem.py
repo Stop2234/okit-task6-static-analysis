@@ -59,7 +59,7 @@ class TestServerClientSystem:
         java = which("java")
         if java is None:
             raise RuntimeError("Java must be installed to run system tests")
-        with TemporaryFile(mode="w+", encoding="utf-8") as log:
+        with TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as log:
             process = Popen(
                 [java, "-jar", str(jar_path)],
                 cwd=str(work_dir),
