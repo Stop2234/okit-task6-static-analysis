@@ -2,6 +2,7 @@ import os
 import time
 import socket
 import pytest
+import requests
 from subprocess import Popen, PIPE, TimeoutExpired
 from pathlib import Path
 from uuid import uuid4
@@ -20,6 +21,26 @@ def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
         except OSError:
             time.sleep(0.1)
     raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+
+
+def _wait_api(timeout_s: float = 12.0) -> None:
+    # Javalin opens its port before this server registers the HTTP routes.
+    # Probe the last route with an unknown account: no user or balance is changed.
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            response = requests.post(
+                "http://127.0.0.1:7000/account/balance",
+                json={"login": "__readiness_probe__", "session": -1},
+                timeout=0.5,
+            )
+            if response.status_code == 200:
+                return
+        except requests.RequestException:
+            time.sleep(0.1)
+            continue
+        time.sleep(0.1)
+    raise RuntimeError("Server port opened but API routes did not become ready")
 
 
 class TestServerClientSystem:
@@ -48,9 +69,12 @@ class TestServerClientSystem:
             )
             try:
                 _wait_port("127.0.0.1", 7000, timeout_s=12)
+                _wait_api()
                 yield "local-server"
             finally:
                 self._stop_server(process)
+                log.seek(0)
+                print(log.read())
 
     @staticmethod
     def _stop_server(process):
